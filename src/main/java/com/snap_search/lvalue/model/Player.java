@@ -4,7 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Transient;
 
 @Entity
 public class Player {
@@ -16,25 +15,22 @@ public class Player {
 	private Long number; // Player's back number
 	private String position; // Player position
 	private String photo; // Player Image
-	@Transient
-	private Long teamId; // Player's team id
 
 	@ManyToOne
-	@JoinColumn(name = "team_id", referencedColumnName = "teamId") // 외래 키 설정
-	private CountryLeagueMap countryLeagueMap; // CountryLeagueMap와의 관계
+	@JoinColumn(name = "team_id", nullable = false)
+	private Team team;
 
 	public Player() {
 
 	}
 
-	public Player(Long id, String name, Long age, Long number, String position, String photo, Long teamId) {
+	public Player(Long id, String name, Long age, Long number, String position, String photo) {
 		this.id = id;
 		this.name = name;
 		this.age = age;
 		this.number = number;
 		this.position = position;
 		this.photo = photo;
-		this.teamId = teamId;
 	}
 
 	public Long getId() {
@@ -85,19 +81,11 @@ public class Player {
 		this.photo = photo;
 	}
 
-	public Long getTeamId() {
-		return teamId;
+	public Team getTeam() {
+		return team;
 	}
 
-	public void setTeamId(Long teamId) {
-		this.teamId = teamId;
-	}
-
-	public CountryLeagueMap getCountryLeagueMap() {
-		return countryLeagueMap;
-	}
-
-	public void setCountryLeagueMap(CountryLeagueMap countryLeagueMap) {
-		this.countryLeagueMap = countryLeagueMap;
+	public void setTeam(Team team) {
+		this.team = team;
 	}
 }
